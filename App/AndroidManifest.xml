@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <application android:allowBackup="false" android:icon="@drawable/logo" android:label="热点签到" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <service android:name="cn.lm902.captiveportal.Host" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Host a user-started offline check-in website on the event hotspot until manually stopped"/>
+    </service>
+  </application>
+</manifest>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- System insets belong to the outer frame. Keep content spacing on its child. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:background="#F1F5F4">
+  <LinearLayout android:id="@+id/root" android:orientation="vertical"
+      android:layout_width="match_parent" android:layout_height="match_parent"
+      android:paddingHorizontal="18dp" android:paddingTop="8dp" android:paddingBottom="12dp">
+    <LinearLayout style="@style/Row" android:layout_marginBottom="10dp">
+      <TextView style="@style/Flex" android:text="热点签到" android:textSize="25sp" android:textStyle="bold"/>
+      <Button style="@style/Action" android:id="@+id/quit" android:text="退出服务" android:paddingEnd="4dp"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/top">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingVertical="10dp"
+            android:background="@drawable/panel">
+          <LinearLayout style="@style/Row">
+            <TextView style="@style/Flex" android:textColor="#FFFFFF" android:text="签到引导" android:textStyle="bold" android:textSize="19sp"/>
+            <Switch style="@style/Text" android:layout_height="48dp" android:id="@+id/portal"
+                android:contentDescription="签到引导与热点断网" android:thumbTint="#D4FFE5" android:trackTint="#529E91"/>
+          </LinearLayout>
+          <TextView style="@style/Text" android:id="@+id/state" android:textSize="13sp" android:textColor="#B5ECDA"/>
+          <TextView style="@style/Text" android:id="@+id/address" android:textColor="#FFFFFF" android:textSize="18sp"
+              android:layout_marginVertical="8dp" android:textIsSelectable="true"/>
+          <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="4dp" android:background="#32FFFFFF"/>
+          <LinearLayout style="@style/Row">
+            <Button style="@style/PanelAction" android:id="@+id/network" android:text="选择接口"/>
+            <Button style="@style/PanelAction" android:id="@+id/refresh" android:text="刷新"/>
+            <Button style="@style/PanelAction" android:id="@+id/preview" android:text="预览"/>
+          </LinearLayout>
+        </LinearLayout>
+        <LinearLayout style="@style/Row" android:background="@drawable/card"
+            android:paddingStart="16dp" android:paddingEnd="8dp" android:paddingVertical="5dp" android:layout_marginTop="12dp">
+          <TextView style="@style/Flex" android:id="@+id/folder" android:maxLines="2" android:ellipsize="middle"/>
+          <Button style="@style/Action" android:id="@+id/pick" android:text="选择目录"/>
+        </LinearLayout>
+        <TextView style="@style/Text" android:textColor="#AE342E" android:id="@+id/error" android:padding="8dp"/>
+      </LinearLayout>
+    </ScrollView>
+    <LinearLayout style="@style/Row" android:layout_marginTop="10dp" android:layout_marginBottom="4dp">
+      <TextView style="@style/Flex" android:id="@+id/count" android:textStyle="bold" android:textSize="18sp"/>
+      <Switch style="@style/Text" android:layout_height="48dp" android:id="@+id/unique" android:text="去重" android:switchPadding="8dp"/>
+    </LinearLayout>
+    <ListView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:id="@+id/rows" android:paddingHorizontal="16dp" android:paddingVertical="6dp"
+        android:background="@drawable/card" android:divider="#E4EBE9" android:dividerHeight="1dp"/>
+    <TextView style="@style/Text" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:id="@+id/empty" android:gravity="center" android:padding="16dp" android:background="@drawable/card"
+        android:textColor="#58716B" android:text="还没有签到记录"/>
+    <LinearLayout style="@style/Row" android:layout_marginTop="12dp">
+      <Button style="@style/Action" android:id="@+id/clear" android:textColor="#AA3634" android:text="清空记录"/>
+      <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+      <Button style="@style/Action" android:id="@+id/copy" android:paddingHorizontal="24dp"
+          android:background="@drawable/copy_button" android:textColor="#FFFFFF" android:text="复制 CSV"/>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

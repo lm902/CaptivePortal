@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活动签到</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f3;color:#163d36;font:16px/1.6 system-ui,sans-serif}
+main{margin:10vh auto;padding:26px;max-width:430px}
+section{background:white;border-radius:26px;padding:26px;box-shadow:0 12px 34px #143b340d}
+small{color:#08725e;font-weight:bold;letter-spacing:.15em}h1{font-size:32px;margin:8px 0 24px}
+input,button{width:100%;font:inherit;padding:13px 16px;border-radius:12px;border:1px solid #abc9c2;margin:6px 0 12px}
+button{background:#016859;color:white;border:none;font-weight:bold}button:disabled{opacity:.65}
+p{font-size:14px;color:#45685e}output{display:block;text-align:center;color:#016859}
+</style>
+<main><section>
+<small>现场活动</small><h1>欢迎签到</h1>
+<form><label>签到编号<input required maxlength="120" autocomplete="off" placeholder="输入你的签到编号"></label>
+<button>确认签到</button></form>
+<output aria-live="polite"></output>
+<p>编号和签到时间将保存在工作人员的手机上。请勿填写密码或敏感信息。</p>
+</section></main>
+<script>
+const form=document.querySelector('form'),out=document.querySelector('output'),button=form.querySelector('button');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if(button.disabled)return;
+  const value=form.querySelector('input').value.trim();
+  if(!value){out.textContent='请输入签到编号';return}
+  button.disabled=true;
+  out.textContent='正在签到…';
+  try{
+    const response=await fetch('/checkin?data='+encodeURIComponent(value),{cache:'no-store',redirect:'error'});
+    if(response.status!==204)throw Error();
+    form.hidden=true;
+    out.textContent='签到成功，可以断开热点了。';
+  }catch{out.textContent='未能确认结果，请联系工作人员核对。';button.disabled=false}
+};
+</script></html>
